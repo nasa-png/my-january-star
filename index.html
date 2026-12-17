@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09070d">
+  <meta name="description" content="A little birthday universe made for Maryam.">
+  <title>My January Star ✦</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+    :root{--bg:#09070d;--pink:#e8a9c4;--light:#f8edf2;--muted:#b7a6b0;--line:rgba(232,169,196,.2)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:radial-gradient(ellipse at 50% 8%,rgba(112,52,91,.24),transparent 42%),var(--bg);color:var(--light);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+    #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite alternate}
+    @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.25)}}
+    .content{position:relative;z-index:1}
+    nav{max-width:1100px;margin:auto;padding:25px 7%;display:flex;justify-content:space-between;gap:15px;font:10px 'DM Sans',sans-serif;letter-spacing:3px;color:var(--muted)}
+    nav span:first-child{color:var(--pink)}
+    .hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px}
+    .eyebrow,.kicker{font:10px 'DM Sans',sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--pink)}
+    .hero-star{font-size:42px;margin:30px 0 20px;color:var(--pink);text-shadow:0 0 35px var(--pink);animation:glow 3s ease-in-out infinite alternate}
+    @keyframes glow{to{text-shadow:0 0 60px var(--pink);transform:scale(1.08)}}
+    h1{font-size:clamp(58px,11vw,105px);line-height:.92;font-weight:300;letter-spacing:-2px}
+    h1 em{color:var(--pink);font-weight:400}
+    .subtitle{max-width:470px;color:var(--muted);font-size:20px;line-height:1.8;margin:26px auto 0}
+    .date{margin-top:34px;font:10px 'DM Sans',sans-serif;letter-spacing:4px;color:var(--pink)}
+    .countdown{display:flex;gap:clamp(15px,4vw,34px);margin-top:27px}
+    .countdown strong{display:block;font:300 30px 'DM Sans',sans-serif}
+    .countdown small{display:block;margin-top:8px;font:9px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:2px}
+    .open-btn{margin-top:42px;padding:14px 25px;border:1px solid var(--line);background:transparent;color:var(--pink);font:10px 'DM Sans',sans-serif;letter-spacing:2px;cursor:pointer;transition:.3s}
+    .open-btn:hover{background:var(--pink);color:var(--bg)}
+    section{max-width:950px;margin:auto;padding:90px 8%;border-top:1px solid var(--line)}
+    h2{font-size:clamp(38px,7vw,62px);font-weight:300;line-height:1.05;margin:20px 0}
+    .description{max-width:650px;color:var(--muted);font-size:20px;line-height:1.9}
+    .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:35px}
+    .photo{grid-column:span 3;position:relative;overflow:hidden;min-height:260px;border:1px solid var(--line);background:#17101a;cursor:pointer}
+    .photo:nth-child(1),.photo:nth-child(4){grid-column:span 3}
+    .photo:nth-child(3){grid-column:2/span 4}
+    .photo img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;transition:transform .7s,filter .7s;filter:saturate(.88)}
+    .photo:hover img{transform:scale(1.045);filter:saturate(1.05)}
+    .photo::after{content:'✧';position:absolute;right:14px;bottom:10px;color:white;text-shadow:0 0 12px #000;font-size:20px;pointer-events:none}
+    .note{margin-top:32px;padding:clamp(25px,6vw,48px);border:1px solid var(--line);background:rgba(255,255,255,.025)}
+    .note p{font-size:21px;line-height:2;color:#dfd0d8;margin-bottom:18px}
+    .note p:last-child{margin-bottom:0}
+    .signature{font-size:27px;font-style:italic;color:var(--pink);margin-top:28px}
+    .wish-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+    .wish{border:1px solid var(--line);padding:23px 20px;color:#dfd0d8;font-size:19px;background:rgba(255,255,255,.02)}
+    .wish span{color:var(--pink);margin-right:10px}
+    footer{text-align:center;padding:48px 15px 60px;color:var(--muted);font:9px 'DM Sans',sans-serif;letter-spacing:3px}
+    footer b{display:block;color:var(--pink);font-size:20px;margin-bottom:17px;font-weight:400}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .lightbox{position:fixed;inset:0;z-index:10;background:rgba(5,3,8,.94);display:none;align-items:center;justify-content:center;padding:20px}
+    .lightbox.show{display:flex}
+    .lightbox img{max-width:95vw;max-height:88vh;object-fit:contain;border:1px solid var(--line)}
+    .close{position:absolute;top:20px;right:25px;color:white;background:none;border:0;font-size:32px;cursor:pointer}
+    @media(max-width:600px){nav{font-size:8px;letter-spacing:2px}.hero{min-height:83vh}section{padding:75px 7%}.gallery{grid-template-columns:1fr 1fr;gap:9px}.photo,.photo:nth-child(1),.photo:nth-child(3),.photo:nth-child(4){grid-column:span 1;min-height:210px}.photo img{min-height:210px}.photo:nth-child(5){grid-column:1/-1}.wish-list{grid-template-columns:1fr}.subtitle{font-size:17px}.note p{font-size:19px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div class="content">
+  <nav><span>✦ MY JANUARY STAR</span><span>01 · 01</span></nav>
+
+  <header class="hero">
+    <div class="eyebrow">a little birthday universe</div>
+    <div class="hero-star">✧</div>
+    <h1>My January<br><em>Star.</em></h1>
+    <p class="subtitle">A whole page for one very special girl.<br>Today, the spotlight is all yours, Maryam.</p>
+    <div class="date">JANUARY 1 · YOUR DAY</div>
+    <div class="countdown" aria-label="Countdown to January 1">
+      <div><strong id="days">00</strong><small>DAYS</small></div>
+      <div><strong id="hours">00</strong><small>HOURS</small></div>
+      <div><strong id="minutes">00</strong><small>MINUTES</small></div>
+      <div><strong id="seconds">00</strong><small>SECONDS</small></div>
+    </div>
+    <button class="open-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">A LITTLE PAGE FOR YOU ✧</button>
+  </header>
+
+  <section id="about" class="reveal">
+    <div class="kicker">01 · A LITTLE NOTE</div>
+    <h2>For someone<br>worth celebrating.</h2>
+    <p class="description">Some people have a way of making ordinary days feel a little more beautiful. This page is a small celebration of you, Maryam: your smile, your presence, and all the lovely little things that make you who you are.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">02 · MARYAM IN FRAMES</div>
+    <h2>A gallery of her.</h2>
+    <p class="description">Five little snapshots, each one keeping a moment of your own light. Tap any photo to see it a little closer.</p>
+    <div class="gallery">
+      <div class="photo" onclick="openPhoto(this)"><img src="maryam-1.jpg" alt="Maryam, photo one" loading="lazy"></div>
+      <div class="photo" onclick="openPhoto(this)"><img src="maryam-2.jpg" alt="Maryam, photo two" loading="lazy"></div>
+      <div class="photo" onclick="openPhoto(this)"><img src="maryam-3.jpg" alt="Maryam, photo three" loading="lazy"></div>
+      <div class="photo" onclick="openPhoto(this)"><img src="maryam-4.jpg" alt="Maryam, photo four" loading="lazy"></div>
+      <div class="photo" onclick="openPhoto(this)"><img src="maryam-5.jpg" alt="Maryam, photo five" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">03 · WISHES FOR YOUR YEAR</div>
+    <h2>May this year be kind.</h2>
+    <p class="description">May the days ahead bring you more reasons to smile, more doors opening, and more moments that remind you how much good life can hold.</p>
+    <div class="wish-list">
+      <div class="wish"><span>✧</span> Dreams coming true</div>
+      <div class="wish"><span>♡</span> A heart full of peace</div>
+      <div class="wish"><span>☾</span> Quiet, beautiful days</div>
+      <div class="wish"><span>✦</span> New reasons to shine</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">04 · YOUR BIRTHDAY LETTER</div>
+    <h2>Dear Maryam,</h2>
+    <div class="note">
+      <p>Happy birthday, beautiful soul.</p>
+      <p>I hope this new year of your life is gentle with you. I hope it brings you happiness that stays, opportunities that excite you, and little surprises that make your eyes light up.</p>
+      <p>Never forget that you deserve kindness, comfort, success, and every beautiful thing you quietly wish for.</p>
+      <p>Keep being wonderfully you. The world is a little brighter with you in it.</p>
+      <div class="signature">With love, always. ♡</div>
+    </div>
+  </section>
+</div>
+
+<footer><b>✧</b>MADE FOR MARYAM<br><br>JANUARY 01</footer>
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+  <button class="close" aria-label="Close photo" onclick="closePhoto()">×</button>
+  <img id="lightbox-image" src="" alt="Maryam enlarged photo">
+</div>
+
+<script>
+  // Small star field
+  const starLayer = document.getElementById('stars');
+  for (let i = 0; i < 95; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    starLayer.appendChild(s);
+  }
+
+  // Countdown to the next January 1
+  function updateCountdown() {
+    const now = new Date();
+    let target = new Date(now.getFullYear(), 0, 1);
+    if (now >= target) target = new Date(now.getFullYear() + 1, 0, 1);
+    const diff = Math.max(0, target - now);
+    const values = {
+      days: Math.floor(diff / 86400000),
+      hours: Math.floor((diff % 86400000) / 3600000),
+      minutes: Math.floor((diff % 3600000) / 60000),
+      seconds: Math.floor((diff % 60000) / 1000)
+    };
+    Object.entries(values).forEach(([id, value]) => {
+      document.getElementById(id).textContent = String(value).padStart(2, '0');
+    });
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Reveal sections as they enter the screen
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Photo viewer
+  function openPhoto(card) {
+    const image = card.querySelector('img');
+    document.getElementById('lightbox-image').src = image.src;
+    document.getElementById('lightbox').classList.add('show');
+  }
+  function closePhoto() {
+    document.getElementById('lightbox').classList.remove('show');
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closePhoto();
+  });
+</script>
+</body>
+</html>
 
